@@ -63,11 +63,61 @@ Cómo está hecha:
   5-10 y 69-71): la carne 3D aparece mezclada con la del cuadro, así que no hay
   ningún salto ni al empezar ni al cerrar el bucle.
 
+## La mano pintada respira (`gioconda_mano.html`)
+
+La tercera animación va por el camino contrario a las otras dos: aquí **no se
+dibuja ninguna mano**. `gen_mano.js` coge las celdas del propio cuadro y las
+**deforma** con un campo de desplazamiento suave, así que la textura, el color y
+la luz son exactamente los que pintó Leonardo: la mano se mueve porque sus
+celdas se desplazan un poco, no porque se pinte nada nuevo.
+
+Cada fotograma muestrea el ASCII original con una transformación pequeña
+(≤ 1.2 celdas): balanceo de la mano sobre la muñeca (~0.4°), una deriva mínima
+del dorso (respiración) y un golpecito por vuelta en cada dedo, que gira sobre su
+nudillo y un poco más sobre la segunda falange. Son **120 fotogramas a 20 fps**
+(~6 s) y el bucle cierra solo, porque todo el movimiento es periódico.
+
+| Tecla | Acción |
+|-------|--------|
+| `ESPACIO` | pausa / sigue |
+| `←` `→` | fotograma anterior / siguiente (pausa) |
+| `F` | pantalla completa |
+| `C` | cubrir todo / ver entero |
+| `ESC` | salir de pantalla completa |
+
+Cómo está hecha:
+
+* La **máscara de piel** es la pieza que hace que funcione: el desplazamiento
+  sólo agarra las celdas claras que caen dentro de la geometría de la mano
+  (dorso, pulgar y cuatro dedos) según la luminancia, con un suavizado de tres
+  pasadas de caja 3×3. Sin ella el campo arrastraba el fondo oscuro que asoma
+  entre los dedos y la mano parecía de goma.
+* Sólo se redibuja la **ventana** de la mano: 54×27 celdas en las columnas
+  42-96 y las filas 91-118, es decir 1.458 de las 21.590 del cuadro. El resto se
+  pinta una sola vez, como en `gioconda_color_anim.html`.
+* De esa ventana sólo se guardan las celdas que **cambian** respecto al cuadro
+  (unas 350 de media) como tramos `(y, x, n)` + su color en base64: al
+  navegador le llega el fotograma ya resuelto, no tiene que calcular ningún
+  warp, y el HTML pesa 916 KB.
+* La máscara se aplica al **desplazamiento**, no al color: el muestreo es
+  bilineal sobre las celdas del cuadro, así que las arrugas y el brillo siguen
+  viniendo de la pintura. Un sombreado mínimo (la piel comprimida se oscurece y
+  la estirada se aclara) marca el pliegue del dedo.
+* La cuantización a 5 bits se hace **truncando**, igual que en la capa estática,
+  así que lo que pinta el navegador y lo que vuelca el modelo coinciden byte a
+  byte; por eso la comprobación automática exige `color_mal=0`.
+* El movimiento se nota pero no rompe nada: a mitad del ciclo cambian unos 430
+  caracteres respecto al fotograma 0 — el 29 % de la ventana y **ni una sola
+  celda fuera de ella** —, con una diferencia media de color de 8-12 niveles y
+  un máximo de 56 en el brillo de las puntas.
+
 ## Abrir a pantalla completa
 
 Doble clic en **`abrir_gioconda.cmd`** para abrir la animación **a color**;
-`abrir_gioconda.cmd ambar` abre la misma animación en ámbar. También puedes
-abrir `gioconda.html` para el visor ASCII original.
+`abrir_gioconda.cmd ambar` abre la misma animación en ámbar y
+`abrir_gioconda.cmd mano` abre **la mano pintada que respira**
+(`gioconda_mano.html`). También puedes abrir `gioconda.html` para el visor ASCII
+original.
 
 | Tecla | Acción |
 |-------|--------|
@@ -84,6 +134,7 @@ del cuadro (2:3).
 |---------|--------|
 | `gioconda_anim.html` | **Animación: su mano se despega del cuadro** (72 fotogramas, 170×127) |
 | `gioconda_color_anim.html` | **La misma animación a color**: la mano con la carne del cuadro sobre el lienzo real |
+| `gioconda_mano.html` | **La mano pintada se mueve**: no se dibuja nada, se deforman las celdas del cuadro (120 fotogramas) |
 | `gioconda.html` | **Visor mono 220×164** en ámbar sobre negro, pantalla completa |
 | `gioconda_color.html` | **Visor a color 170×127** (cada carácter con el color real del píxel) — el más parecido al original |
 | `gioconda_color.ans` | Misma versión a color en ANSI 24 bits, para la terminal (`cat gioconda_color.ans`) |
@@ -97,6 +148,9 @@ del cuadro (2:3).
 | `convert.ps1` | Conversor monocromo (luminancia → ASCII) |
 | `convert-color.ps1` | Conversor a color (ANSI/HTML) |
 | `gen_anim.js` | Generador de las animaciones (modelo 3D + los dos reproductores HTML) |
+| `gen_mano.js` | Generador de `gioconda_mano.html` (deformación de las celdas pintadas) |
+| `test_mano.js` / `run_mano_test.cmd` | Comprobar `gioconda_mano.html` sin navegador: `run_mano_test.cmd 45` |
+| `run_mano.cmd` | Regenerar `gioconda_mano.html` con la autocomprobación |
 | `run_gen.cmd` / `launch_gen.vbs` | Regenerar las animaciones sin bloquear la terminal |
 | `run_pose.cmd` | Revisar un solo fotograma: `run_pose.cmd --at 44` |
 | `frame2png.ps1` / `run_png2.cmd` | Volcar el fotograma a PNG para revisarlo |
@@ -164,6 +218,61 @@ proporciones están en `G0` (`longIdx` marca el dedo que se levanta) y la línea
 de tiempo en `params()`: despegue desde la mano pintada (`hy` de 1.245 a
 1.155), fundidos de entrada y salida (`fin`/`fout`), extensión del corazón
 (`ext`), acercamiento a la cámara (`push`) y recogida.
+
+## Regenerar la mano que respira
+
+```bat
+cscript //nologo launch_gen.vbs run_mano.cmd
+```
+
+Escribe `gioconda_mano.html`, `probe_mano.txt` (el fotograma de referencia en
+texto) y `probe_mano_color.txt` (el mismo con el color de cada celda), y deja el
+resumen y la autocomprobación en `mano_log.txt`:
+
+```
+OK  mano  170x127  ventana=42,91,54,27  frames=120 a 20 fps  916 KB  en 434 ms
+  ok   capa estatica identica al cuadro (0 celdas distintas)
+  ok   RLE de los 120 fotogramas reconstruye la ventana (0 bytes distintos, 363 celdas movidas/fotograma)
+  ok   bucle cerrado: salto de vuelta 0.02 grados / 0.09 grados en los dedos
+  ok   desplazamiento maximo 1.09 celdas (f20)
+  ...
+COMPROBADO: todo en orden
+```
+
+`--check` no se fía del generador: **vuelve a leer el HTML escrito** y lo
+deshace (cuenta los glifos de la capa estática, decodifica el base64 de los 120
+fotogramas y reconstruye la ventana), comprueba que el bucle cierra y que el
+movimiento no se queda corto ni se va de madre.
+
+Para mirar el movimiento sin abrir el navegador:
+
+```bat
+node gen_mano.js --sheet probe_mano_sheet.png --scale 6 --sheetn 8   :: 8 poses
+node gen_mano.js --png probe_mano.png --at 20 --scale 10             :: un fotograma
+node gen_mano.js --diff probe_mano_diff.png --scale 8                :: movimiento
+```
+
+`--diff` pinta la ventana entintada de rojo según cuánto se mueve cada celda (lo
+blanco, 1.2 celdas o más): sirve para afinar la geometría sin mirar la
+animación, y con él se vio que el pulgar se quedaba quieto y que el fondo entre
+los dedos se arrastraba.
+
+| Opción | Qué hace |
+|--------|----------|
+| `--frames N` / `--fps N` | nº de fotogramas (120) y velocidad (20 fps) |
+| `--at N` | fotograma del que se escriben `probe_mano.txt` y `probe_mano_color.txt` |
+| `--png file` `--scale S` | un fotograma a PNG (1 celda = S px) |
+| `--sheet file --sheetn N` | hoja de contactos con N poses |
+| `--diff file` | mapa de desplazamiento de la ventana |
+| `--debug` | caja de la ventana, celdas y desplazamiento de cada fotograma |
+| `--check` | autocomprobación del HTML ya escrito |
+
+`node test_mano.js` (o `run_mano_test.cmd 45`) hace la comprobación contraria:
+ejecuta el JavaScript **del propio HTML** con un DOM mínimo, pinta ese fotograma
+y lo compara celda a celda con los volcados del modelo. La última pasada dio
+`color_mal=0  glifo_mal=0  dif_max=0` en los fotogramas 0, 20, 45, 60, 90 y 119,
+y con `--todos` en los 120; deja `probe_html_mano.txt` con lo que dibujaría el
+navegador, que con `run_pngc.cmd -In ...\probe_html_mano.txt` se mira en imagen.
 
 ## Nota de fidelidad
 
