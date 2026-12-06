@@ -1,0 +1,72 @@
+OK  piel=227,173,89  lo=12 hi=228  170x127  frames=72 en 197 ms  mono=1.53 MB  color=0.99 MB
+f=67 a=1.00 k=1.02 palma_y=1.163 silueta y=1.076..1.488 (35 filas) x=0.285..0.532 corazon=7f radio=4.9c
+f=68 a=1.00 k=1.00 palma_y=1.171 silueta y=1.088..1.488 (34 filas) x=0.285..0.526 corazon=7f radio=4.8c
+f=69 a=0.77 k=1.00 palma_y=1.186 silueta y=1.100..1.488 (33 filas) x=0.279..0.521 corazon=7f radio=4.8c
+f=70 a=0.31 k=1.00 palma_y=1.211 silueta y=1.124..1.488 (31 filas) x=0.279..0.515 corazon=7f radio=4.8c
+f=71 a=0.01 k=1.00 palma_y=1.245 silueta y=1.159..1.488 (28 filas) x=0.274..0.503 corazon=7f radio=4.8c
+--- test_log ---
+06/12/2026 12:30:12,53 pasada completa 
+fotograma=0  caja=sin mano  celdas=21590  color_mal=0  glifo_mal=0  dif_max=7  frames=72  nulos=6  celdas_ov=0  ov=0.0 KB  capa_estatica=616 KB
+fotograma=3  caja=sin mano  celdas=21590  color_mal=0  glifo_mal=0  dif_max=7  frames=72  nulos=6  celdas_ov=0  ov=0.0 KB  capa_estatica=616 KB
+glifo y=97 x=65 esperado "o" obtenido "*"
+glifo y=97 x=75 esperado "w" obtenido "q"
+glifo y=98 x=57 esperado "*" obtenido "#"
+fotograma=5  caja=34,89,68,38  celdas=21590  color_mal=0  glifo_mal=210  dif_max=7  frames=72  nulos=6  celdas_ov=457  ov=16.0 KB  capa_estatica=616 KB
+glifo y=96 x=76 esperado "~" obtenido "<"
+glifo y=101 x=75 esperado "h" obtenido "a"
+glifo y=102 x=67 esperado "b" obtenido "k"
+fotograma=8  caja=36,87,68,40  celdas=21590  color_mal=0  glifo_mal=125  dif_max=7  frames=72  nulos=6  celdas_ov=957  ov=29.5 KB  capa_estatica=616 KB
+glifo y=95 x=66 esperado "Z" obtenido "m"
+glifo y=99 x=76 esperado "a" obtenido "h"
+glifo y=101 x=86 esperado "d" obtenido "b"
+fotograma=12  caja=38,85,68,42  celdas=21590  color_mal=0  glifo_mal=102  dif_max=7  frames=72  nulos=6  celdas_ov=1068  ov=31.7 KB  capa_estatica=616 KB
+glifo y=98 x=64 esperado "#" obtenido "M"
+glifo y=106 x=86 esperado "f" obtenido "j"
+glifo y=106 x=92 esperado "}" obtenido "{"
+fotograma=16  caja=38,84,69,43  celdas=21590  color_mal=0  glifo_mal=90  dif_max=7  frames=72  nulos=6  celdas_ov=1122  ov=34.0 KB  capa_estatica=616 KB
+glifo y=105 x=91 esperado "r" obtenido "x"
+glifo y=105 x=92 esperado "u" obtenido "v"
+glifo y=106 x=86 esperado "f" obtenido "j"
+fotograma=20  caja=39,83,68,44  celdas=21590  color_mal=0  glifo_mal=82  dif_max=7  frames=72  nulos=6  celdas_ov=1150  ov=35.1 KB  capa_estatica=616 KB
+glifo y=106 x=86 esperado "f" obtenido "j"
+glifo y=106 x=92 esperado "}" obtenido "{"
+glifo y=106 x=93 esperado "(" obtenido "|"
+fotograma=26  caja=39,81,68,46  celdas=21590  color_mal=0  glifo_mal=85  dif_max=7  frames=72  nulos=6  celdas_ov=1096  ov=33.2 KB  capa_estatica=616 KB
+glifo y=96 x=68 esperado "h" obtenido "a"
+glifo y=101 x=65 esperado "h" obtenido "a"
+glifo y=102 x=88 esperado "w" obtenido "q"
+fotograma=32  caja=38,78,68,49  celdas=21590  color_mal=0  glifo_mal=87  dif_max=7  frames=72  nulos=6  celdas_ov=1084  ov=33.2 KB  capa_estatica=616 KB
+glifo y=95 x=75 esperado "I" obtenido ";"
+glifo y=106 x=86 esperado "f" obtenido "j"
+glifo y=106 x=92 esperado "}" obtenido "{"
+fotograma=40  caja=37,78,69,49  celdas=21590  color_mal=0  glifo_mal=91  dif_max=7  frames=72  nulos=6  celdas_ov=1076  ov=33.5 KB  capa_estatica=616 KB
+glifo y=97 x=61 esperado "#" obtenido "M"
+glifo y=106 x=86 esperado "f" obtenido "j"
+glifo y=106 x=92 esperado "}" obtenido "{"
+fotograma=46  caja=33,77,74,50  celdas=21590  color_mal=0  glifo_mal=107  dif_max=7  frames=72  nulos=6  celdas_ov=1271  ov=38.3 KB  capa_estatica=616 KB
+glifo y=96 x=66 esperado "b" obtenido "k"
+glifo y=98 x=84 esperado ">" obtenido "i"
+glifo y=108 x=89 esperado "u" obtenido "v"
+fotograma=52  caja=22,72,88,55  celdas=21590  color_mal=0  glifo_mal=85  dif_max=7  frames=72  nulos=6  celdas_ov=1682  ov=49.5 KB  capa_estatica=616 KB
+glifo y=101 x=60 esperado "p" obtenido "d"
+glifo y=103 x=58 esperado "O" obtenido "0"
+glifo y=106 x=91 esperado "}" obtenido "["
+fotograma=58  caja=22,72,88,55  celdas=21590  color_mal=0  glifo_mal=86  dif_max=7  frames=72  nulos=6  celdas_ov=1661  ov=49.0 KB  capa_estatica=616 KB
+glifo y=91 x=59 esperado "!" obtenido "l"
+glifo y=93 x=54 esperado "0" obtenido "O"
+glifo y=109 x=72 esperado "t" obtenido "/"
+fotograma=62  caja=22,73,89,54  celdas=21590  color_mal=0  glifo_mal=85  dif_max=7  frames=72  nulos=6  celdas_ov=1651  ov=48.5 KB  capa_estatica=616 KB
+glifo y=107 x=83 esperado "J" obtenido "C"
+glifo y=107 x=88 esperado "/" obtenido "t"
+glifo y=107 x=89 esperado "]" obtenido "["
+fotograma=66  caja=34,82,73,45  celdas=21590  color_mal=0  glifo_mal=95  dif_max=7  frames=72  nulos=6  celdas_ov=1256  ov=37.6 KB  capa_estatica=616 KB
+glifo y=94 x=89 esperado "!" obtenido "l"
+glifo y=96 x=66 esperado "b" obtenido "k"
+glifo y=107 x=83 esperado "J" obtenido "C"
+fotograma=68  caja=37,85,68,42  celdas=21590  color_mal=0  glifo_mal=99  dif_max=7  frames=72  nulos=6  celdas_ov=1074  ov=33.0 KB  capa_estatica=616 KB
+glifo y=95 x=71 esperado "{" obtenido "}"
+glifo y=97 x=57 esperado "M" obtenido "W"
+glifo y=98 x=88 esperado ":" obtenido ","
+fotograma=70  caja=35,88,68,39  celdas=21590  color_mal=0  glifo_mal=153  dif_max=7  frames=72  nulos=6  celdas_ov=790  ov=25.5 KB  capa_estatica=616 KB
+fotograma=71  caja=sin mano  celdas=21590  color_mal=0  glifo_mal=0  dif_max=7  frames=72  nulos=6  celdas_ov=0  ov=0.0 KB  capa_estatica=616 KB
+06/12/2026 12:30:17,38 fin (errorlevel 0) 

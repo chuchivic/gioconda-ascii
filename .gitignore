@@ -1,0 +1,9 @@
+# Restos de depuracion / edicion por trozos
+_tmp_*.txt
+_new_*.txt
+
+# Artefactos generados por las herramientas de inspeccion
+probe_*.txt
+probe_*.png
+region_*.png
+crop_manos.png
